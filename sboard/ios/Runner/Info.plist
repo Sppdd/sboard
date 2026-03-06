@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- ── Bundle identity ─────────────────────────────────────────────── -->
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>SBoard</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>SBoard</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(FLUTTER_BUILD_NAME)</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>$(FLUTTER_BUILD_NUMBER)</string>
+
+	<!-- ── Device requirements ──────────────────────────────────────────── -->
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>UIRequiredDeviceCapabilities</key>
+	<array>
+		<!-- App requires a front camera for AI Mirror sessions -->
+		<string>front-facing-camera</string>
+		<string>microphone</string>
+	</array>
+
+	<!-- ── Orientation — portrait-only to match Flutter enforcement ─────── -->
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+	</array>
+
+	<!-- ── Launch / theme ───────────────────────────────────────────────── -->
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+	<key>UIMainStoryboardFile</key>
+	<string>Main</string>
+
+	<!-- ── Performance ──────────────────────────────────────────────────── -->
+	<!-- Allows 120 Hz ProMotion displays to run at full frame rate -->
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+	<!-- Keyboard / trackpad support -->
+	<key>UIApplicationSupportsIndirectInputEvents</key>
+	<true/>
+
+	<!-- ── Background modes ─────────────────────────────────────────────── -->
+	<!-- Required for just_audio to continue playing audio when screen locks -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+		<!-- Remote notifications — needed for Firebase Cloud Messaging -->
+		<string>remote-notification</string>
+	</array>
+
+	<!-- ── Privacy usage descriptions (required by App Store) ───────────── -->
+	<key>NSCameraUsageDescription</key>
+	<string>SBoard uses your camera for AI Mirror video self-modeling sessions. Your video is only stored when you save a clip.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>SBoard uses your microphone so the AI Mirror can hear and respond to your child during sessions.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>SBoard may save session clips to your photo library when you choose to share a memory.</string>
+
+	<!-- ── App Transport Security — enforce HTTPS ───────────────────────── -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<false/>
+	</dict>
+</dict>
+</plist>

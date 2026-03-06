@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Interaction Recording Gallery</title>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4725f4",
+                        "background-light": "#f6f5f8",
+                        "background-dark": "#131022",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1.5rem",
+                        "xl": "2rem",
+                        "2xl": "2.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased selection:bg-primary/20">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden pb-24 mx-auto max-w-md bg-white dark:bg-slate-900 shadow-2xl">
+<!-- Header -->
+<header class="sticky top-0 z-20 flex items-center justify-between bg-white/90 dark:bg-slate-900/90 backdrop-blur-md px-6 py-4">
+<button class="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white hover:bg-slate-200 transition-colors">
+<span class="material-symbols-outlined text-3xl font-bold">arrow_back</span>
+</button>
+<h1 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">My Memories</h1>
+<button class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-3xl">settings</span>
+</button>
+</header>
+<!-- Filter Pills -->
+<div class="flex gap-3 px-6 py-2 overflow-x-auto no-scrollbar snap-x">
+<button class="snap-start shrink-0 flex h-10 items-center justify-center gap-x-2 rounded-full bg-primary px-6 transition-transform active:scale-95 shadow-md shadow-primary/20">
+<span class="text-white text-base font-bold">All</span>
+</button>
+<button class="snap-start shrink-0 flex h-10 items-center justify-center gap-x-2 rounded-full bg-slate-100 dark:bg-slate-800 px-6 transition-transform active:scale-95 hover:bg-slate-200 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-red-500 text-xl font-variation-settings-fill">favorite</span>
+<span class="text-slate-600 dark:text-slate-300 text-base font-bold">Favorites</span>
+</button>
+<button class="snap-start shrink-0 flex h-10 items-center justify-center gap-x-2 rounded-full bg-slate-100 dark:bg-slate-800 px-6 transition-transform active:scale-95 hover:bg-slate-200 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-yellow-500 text-xl font-variation-settings-fill">sentiment_very_satisfied</span>
+<span class="text-slate-600 dark:text-slate-300 text-base font-bold">Funny</span>
+</button>
+<button class="snap-start shrink-0 flex h-10 items-center justify-center gap-x-2 rounded-full bg-slate-100 dark:bg-slate-800 px-6 transition-transform active:scale-95 hover:bg-slate-200 dark:hover:bg-slate-700">
+<span class="text-slate-600 dark:text-slate-300 text-base font-bold">Recent</span>
+</button>
+</div>
+<!-- Featured Memory (Hero) -->
+<div class="px-6 py-4">
+<div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden group cursor-pointer shadow-lg shadow-primary/10 ring-4 ring-primary/20">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Happy child reading a book outdoors" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAbRXS_ihEBcR9VGR1QLhjtjIyRb5RB3j_qDNxCsvyzPnhGynbBbVa_JdbMA6Jh9bevCXYVaLyQp7kLqhx903zUsdz2wzgiBOnmZ7tR5abo7U2ezJ0iHGjJvojRNh0qRKczP93ILT9TvAsMJj4-8SLRLG7jHkFmZT45l85-k0tfzBOFh70hfQFpT5zY2CT10pU8VuNXkqkkdyL6jg55B1UodFJmOjkR-xnSvpFhuS2f_N0LNh_rKmcoTeIQM734MwL0o45yZMDBT2w');">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<!-- Play Button Overlay -->
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="h-16 w-16 bg-white/90 backdrop-blur rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-4xl ml-1 font-variation-settings-fill">play_arrow</span>
+</div>
+</div>
+<!-- Content -->
+<div class="absolute bottom-0 left-0 right-0 p-4 flex justify-between items-end">
+<div>
+<span class="inline-block px-3 py-1 bg-primary text-white text-xs font-bold rounded-full mb-2 uppercase tracking-wide">Today</span>
+<h3 class="text-white text-xl font-bold leading-tight">Reading Adventure</h3>
+</div>
+<button class="h-10 w-10 bg-white/20 backdrop-blur rounded-full flex items-center justify-center hover:bg-white/40 transition-colors">
+<span class="material-symbols-outlined text-white font-variation-settings-fill">favorite</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Masonry Grid -->
+<div class="grid grid-cols-2 gap-4 px-6 pb-6">
+<!-- Card 1 -->
+<div class="flex flex-col gap-2 group">
+<div class="relative aspect-square rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 ring-4 ring-transparent hover:ring-primary/20 transition-all">
+<img alt="Child laughing while painting" class="h-full w-full object-cover" data-alt="Child laughing while painting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATd6-2HArFAONRU2D56BF4cVU1gpbrmaEdSPK1EiwzMWZDQbuS00tquGCNlDxJStRlSLcv985Co3mFmvSp7CxHhWvLfGsevhZ_Ms3LOkz04xACS2oPnZlLO56xG2NDc6KOwrD0ajUe0I0MfYE8C-5e3-mDIx9prcQJoHBApEYO-vXx6u0NvPqWVW7Fk2_KGfsUwLMufD-PRG3XyBPcGgVOt4Fs6M9wN-ox7wIy7bnMufMkizA-ph5tW0CLVzr2vZrLZZrs9fsv2yE"/>
+<div class="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="h-12 w-12 bg-white rounded-full flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-primary text-2xl ml-1 font-variation-settings-fill">play_arrow</span>
+</div>
+</div>
+<div class="absolute top-2 right-2">
+<span class="px-2 py-1 bg-black/40 backdrop-blur text-white text-xs font-bold rounded-lg">10:42</span>
+</div>
+</div>
+<div class="flex justify-between items-center px-1">
+<div>
+<p class="text-slate-900 dark:text-white font-bold text-sm">Art Class Fun</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium">Yesterday</p>
+</div>
+<button class="text-slate-300 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="flex flex-col gap-2 group">
+<div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 ring-4 ring-transparent hover:ring-primary/20 transition-all">
+<img alt="Child playing with blocks" class="h-full w-full object-cover" data-alt="Child playing with blocks" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSu-dFDmWwZTJUsB1kkM0xLFMpXnNlDUUTRrz5ABTMaC61p1R3geMV9IGP9hc2JiFqIMK5sQSfjFbbN5xO5Y0BhX5TITNYwb9EKnXSPoPFuWevN85Ke2FmLvUvcD1f2DzKsd4azqx7huQN6zdXzFBhpV06c94ZpsgxyMUVe03lY6w7T6YXAQHfdENf4Fe9l_5MJLHqeUfuIQcZAXMea2JCYqObZa0LJftkYY1dpSEESQju5YQnOazg2wEl4c2X-a4CALPUy9EiYD0"/>
+<div class="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="h-12 w-12 bg-white rounded-full flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-primary text-2xl ml-1 font-variation-settings-fill">play_arrow</span>
+</div>
+</div>
+<div class="absolute top-2 right-2">
+<span class="px-2 py-1 bg-black/40 backdrop-blur text-white text-xs font-bold rounded-lg">04:15</span>
+</div>
+</div>
+<div class="flex justify-between items-center px-1">
+<div>
+<p class="text-slate-900 dark:text-white font-bold text-sm">Building Blocks</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium">Last Monday</p>
+</div>
+<button class="text-red-500 transition-colors">
+<span class="material-symbols-outlined text-xl font-variation-settings-fill">favorite</span>
+</button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="flex flex-col gap-2 group">
+<div class="relative aspect-square rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 ring-4 ring-transparent hover:ring-primary/20 transition-all">
+<img alt="Child smiling at camera" class="h-full w-full object-cover" data-alt="Child smiling at camera" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlInpPS2icnh0EOnpkcsjKbZG8oiN798OZip5FsEy94UWhHCAttq0VFrglQgIwTHhNCzlHPeB-gVcpdo1i2PzlFz6q-Rg9PW_pkqU9Cfj5vyvhF7_zbXEquTV2OG4w5YqYZqsU9_iB6lQlY4ViHx1l4wUju3ofd12QGLFDpb8OU6QW1vZLYc82sV3KawHj40EvU5hcvsyS5imsGOYmRzT7hco-1X8mp-Vn2XxWJi4IDyyHILTErE_9lEPaC4cI0fLaLeda1C0_z4I"/>
+<div class="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="h-12 w-12 bg-white rounded-full flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-primary text-2xl ml-1 font-variation-settings-fill">play_arrow</span>
+</div>
+</div>
+<div class="absolute top-2 right-2">
+<span class="px-2 py-1 bg-black/40 backdrop-blur text-white text-xs font-bold rounded-lg">08:20</span>
+</div>
+</div>
+<div class="flex justify-between items-center px-1">
+<div>
+<p class="text-slate-900 dark:text-white font-bold text-sm">Morning Chat</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium">Oct 24</p>
+</div>
+<button class="text-slate-300 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</button>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="flex flex-col gap-2 group">
+<div class="relative aspect-square rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 ring-4 ring-transparent hover:ring-primary/20 transition-all">
+<img alt="Child showing a drawing" class="h-full w-full object-cover" data-alt="Child showing a drawing" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqLnLYlGr-uf_epgtB_3Pnu-PDmgEUKj7LIMO7qdzkTA35FSD6RKtiru9Tq3S9TGx77hsirrkhmWME9vse1ejsPKdD55tUyjyDH7PlckKXk9zW1JlGGp_cDU30kBDkb0Ydl6rdXQL4Ud49dLloitNTfqYXIlspuvR5BHrJgH-KO2GAxZ49WRJ5dXegxlwL46UdJYuhDEWiVi2Q95cRhHusX1IvaIRVyZQZtNyb84aJv8o3Z3KJa0kEt8_42AVryMmBPyAMLBbWmk8"/>
+<div class="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="h-12 w-12 bg-white rounded-full flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-primary text-2xl ml-1 font-variation-settings-fill">play_arrow</span>
+</div>
+</div>
+<div class="absolute top-2 right-2">
+<span class="px-2 py-1 bg-black/40 backdrop-blur text-white text-xs font-bold rounded-lg">12:05</span>
+</div>
+</div>
+<div class="flex justify-between items-center px-1">
+<div>
+<p class="text-slate-900 dark:text-white font-bold text-sm">My Drawing</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium">Oct 20</p>
+</div>
+<button class="text-slate-300 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Share with Parents Banner -->
+<div class="px-6 pb-6">
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border-2 border-dashed border-primary/30 bg-primary/5 p-5">
+<div class="flex items-center gap-4 w-full">
+<div class="h-12 w-12 shrink-0 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">supervisor_account</span>
+</div>
+<div class="flex flex-col">
+<p class="text-slate-900 dark:text-white text-base font-bold leading-tight">Share with Parents?</p>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal">Ask a parent to help you send a video.</p>
+</div>
+</div>
+<button class="w-full sm:w-auto h-12 px-6 rounded-full bg-primary text-white text-sm font-bold shadow-lg shadow-primary/30 active:scale-95 transition-all flex items-center justify-center gap-2">
+<span>Ask Parents</span>
+<span class="material-symbols-outlined text-lg">send</span>
+</button>
+</div>
+</div>
+<!-- Spacer for Bottom Nav -->
+<div class="h-8"></div>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto border-t border-slate-100 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-lg pb-6 pt-3 px-6 rounded-t-2xl shadow-[0_-5px_20px_rgba(0,0,0,0.05)]">
+<div class="flex justify-between items-center">
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-3xl">chat_bubble</span>
+<span class="text-[10px] font-bold tracking-wide uppercase">Chat</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-900 dark:text-white" href="#">
+<div class="h-14 w-14 -mt-8 bg-primary text-white rounded-full flex items-center justify-center shadow-lg shadow-primary/30 ring-4 ring-white dark:ring-slate-900">
+<span class="material-symbols-outlined text-3xl font-variation-settings-fill">movie</span>
+</div>
+<span class="text-[10px] font-bold tracking-wide uppercase text-primary">Memories</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-3xl">face</span>
+<span class="text-[10px] font-bold tracking-wide uppercase">Profile</span>
+</a>
+</div>
+</nav>
+</div>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .font-variation-settings-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</body></html>

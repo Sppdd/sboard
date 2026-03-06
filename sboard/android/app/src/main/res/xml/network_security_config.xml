@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Network Security Config — enforces HTTPS for all connections.
+    Firebase, Gemini, and RevenueCat all use HTTPS, so this is safe.
+    Add <domain-config> exceptions here if a specific domain needs HTTP.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
